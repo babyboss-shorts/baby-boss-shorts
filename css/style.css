@@ -1,0 +1,83 @@
+/* Baby Boss Shorts — 시안 B (밝고 경쾌) */
+:root{--bg:#fff6e4;--card:#fffdf8;--ink:#23160f;--muted:#7a6a5c;--line:#23160f;--red:#e5432d;--yel:#ffc93c;--blue:#2c5fd1;--soft:#f4e7cd}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+img{max-width:100%;display:block}
+
+/* header */
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;width:100%;max-width:1060px;margin:0 auto}
+.logo{font-weight:900;font-size:19px;background:var(--red);color:#fff;padding:6px 14px;border-radius:12px;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);transform:rotate(-2deg);display:inline-block;white-space:nowrap}
+.site-nav{display:flex;gap:8px;font-size:14px;font-weight:700}
+.site-nav a{padding:5px 14px;border-radius:999px;border:2px solid transparent}
+.site-nav a:hover{border-color:var(--line)}
+.site-nav a.on{border-color:var(--line);background:var(--yel)}
+
+main{flex:1;width:100%;max-width:1060px;margin:0 auto;padding:0 22px 64px}
+
+/* shared pieces */
+.kicker{display:inline-block;background:var(--yel);border:2px solid var(--line);border-radius:999px;font-weight:800;font-size:13px;padding:2px 12px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.1;margin:14px 0;font-weight:900;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:22px;font-weight:900;margin:0 0 18px}
+h2 small{font-size:13px;color:var(--muted);font-weight:500;margin-left:8px}
+.desc{color:var(--muted);max-width:480px;margin:0 0 22px;font-size:17px}
+.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:800;padding:12px 26px;border-radius:14px;box-shadow:4px 4px 0 var(--red);border:0;font-size:16px;cursor:pointer}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--red)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:4px 4px 0 var(--line)}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+.ai{display:block;margin-top:22px;font-size:13px;color:var(--muted)}
+.ai b,.ai-badge{background:var(--blue);color:#fff;padding:1px 8px;border-radius:6px;margin-right:6px;font-weight:700;white-space:nowrap}
+
+/* player (9:16) */
+.player{position:relative;display:block;aspect-ratio:9/16;border-radius:26px;border:3px solid var(--line);box-shadow:8px 8px 0 var(--yel),8px 8px 0 3px var(--line);background:linear-gradient(160deg,#ff8a5c,#e5432d 60%,#a82a18) center/cover;overflow:hidden}
+.player.tilt{transform:rotate(2deg)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;margin:auto;width:78px;height:78px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;box-shadow:4px 4px 0 var(--line)}
+.play::after{content:"";border-left:24px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.player .cap{position:absolute;left:14px;right:14px;bottom:16px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;font-size:15px;line-height:1.35;text-align:center}
+.player .dur{position:absolute;top:14px;right:14px;background:var(--ink);color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}
+.player .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#fff;font-weight:900;font-size:22px;line-height:1.4;background:#23160f55}
+
+/* home */
+.hero{display:grid;grid-template-columns:1fr minmax(0,320px);gap:44px;align-items:center;padding:36px 0 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.card{display:block;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:4px 4px 0 var(--line)}
+a.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.card .thumb{position:relative;aspect-ratio:9/16;border-radius:10px;border:2px solid var(--line);background:linear-gradient(160deg,#ff8a5c,#e5432d 60%,#a82a18) center/cover}
+.card.coming{box-shadow:none;border-style:dashed}
+.card.coming .thumb{background:var(--soft);border-style:dashed}
+.card .thumb span{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.08em}
+.card .t{font-weight:800;margin:10px 4px 0;line-height:1.35}
+.card .m{font-size:13px;color:var(--muted);margin:0 4px 4px}
+
+/* video page */
+.watch{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:48px;align-items:start;padding:30px 0 60px}
+.watch h1{font-size:clamp(28px,4.4vw,44px)}
+.watch .en{color:var(--muted);font-weight:700;margin:-6px 0 14px}
+.notice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 22px;font-size:14px;max-width:480px}
+.notice b{display:block;margin-bottom:2px}
+.meta{font-size:13px;color:var(--muted);margin:0 0 18px}
+
+/* about */
+.prose{max-width:680px;padding:30px 0 20px}
+.prose p{margin:0 0 16px;font-size:17px}
+.prose h2{margin-top:36px}
+.prose ul{padding-left:20px;margin:0 0 16px}
+.prose li{margin:6px 0}
+
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.site-footer{border-top:2px solid var(--line);padding:20px;text-align:center;font-size:13px;color:var(--muted);background:var(--card)}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;gap:30px;padding:20px 0 44px;text-align:center}
+  .hero .player{order:-1;max-width:280px;width:100%;margin:0 auto}
+  .hero .btn-row{justify-content:center}
+  .desc{margin-left:auto;margin-right:auto}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .watch{grid-template-columns:1fr;gap:28px;padding-top:16px}
+  .watch .player{max-width:320px;width:100%;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

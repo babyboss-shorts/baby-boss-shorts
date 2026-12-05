@@ -1,0 +1,41 @@
+[
+  {
+    "id": "ep01",
+    "episode": "EP.01",
+    "status": "coming",
+    "title": "아기 대통령의 첫 출근 대참사",
+    "titleEn": "Baby President's First Day at Burger Palace",
+    "description": "세상에서 제일 잘한다고 믿는 아기가 버거 가게에 첫 출근했습니다. 자랑할 때마다 사고가 납니다.",
+    "quote": "\"I'm going to make burgers GREAT again!\"",
+    "duration": "0:56",
+    "youtubeId": "",
+    "thumbnail": "",
+    "publishedAt": ""
+  },
+  {
+    "id": "ep02",
+    "episode": "EP.02",
+    "status": "coming",
+    "title": "다음 편 준비 중",
+    "titleEn": "",
+    "description": "",
+    "quote": "",
+    "duration": "",
+    "youtubeId": "",
+    "thumbnail": "",
+    "publishedAt": ""
+  },
+  {
+    "id": "ep03",
+    "episode": "EP.03",
+    "status": "coming",
+    "title": "다음 편 준비 중",
+    "titleEn": "",
+    "description": "",
+    "quote": "",
+    "duration": "",
+    "youtubeId": "",
+    "thumbnail": "",
+    "publishedAt": ""
+  }
+]
