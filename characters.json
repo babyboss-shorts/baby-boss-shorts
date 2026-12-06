@@ -1,0 +1,26 @@
+[
+  {
+    "id": "baby",
+    "name": "Baby President",
+    "role": "신입 알바",
+    "short": "모든 일을 역대 최고라고 믿는 18개월 아기",
+    "bio": "근거 없는 자신감으로 모든 일을 역대 최고라고 믿는 18개월 아기. 자랑할 때마다 사고가 나지만 절대 자기 탓은 아닙니다.",
+    "catchphrases": ["Tremendous.", "The best.", "Very sad.", "Believe me."],
+    "traits": ["앞으로 빗어 넘긴 금발 앞머리", "아주 긴 빨간 넥타이", "엄지와 검지를 모으는 손짓"],
+    "image": "",
+    "face": "img/face_baby.svg",
+    "color": "#ffc93c"
+  },
+  {
+    "id": "linda",
+    "name": "Manager Linda",
+    "role": "매장 매니저",
+    "short": "지쳤지만 속은 다정한 매니저",
+    "bio": "Burger Palace의 매니저. 지쳤지만 속은 다정합니다. 어떤 사고가 나도 무표정으로 받아칩니다.",
+    "catchphrases": ["...That's the third fire today.", "You start now."],
+    "traits": ["대충 묶은 낮은 머리", "검은 매니저 유니폼", "깊은 한숨"],
+    "image": "",
+    "face": "img/face_linda.svg",
+    "color": "#2c5fd1"
+  }
+]

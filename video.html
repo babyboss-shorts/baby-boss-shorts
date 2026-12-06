@@ -5,21 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>영상 · Baby Boss Shorts</title>
 <meta name="description" content="AI로 제작된 코믹 패러디 영상입니다. 실제 인물의 발언·행동이 아닙니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baby Boss Shorts">
+<meta property="og:title" content="영상 · Baby Boss Shorts">
+<meta property="og:description" content="AI로 제작된 코믹 패러디 영상입니다. 실제 인물의 발언·행동이 아닙니다.">
+<meta property="og:url" content="https://babyboss-shorts.github.io/baby-boss-shorts/video.html">
+<meta name="theme-color" content="#fff6e4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5432d'/%3E%3Cpath d='M12 9v14l12-7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="video">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div id="announce"></div>
 <header class="site-header">
-  <a class="logo" href="index.html">Baby Boss Shorts</a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="index.html">홈</a><a href="about.html">소개</a></nav>
+  <div class="bar">
+    <a class="logo" href="index.html">Baby Boss Shorts</a>
+    <nav class="site-nav" aria-label="주 메뉴"><a data-nav="home" href="index.html">홈</a><a data-nav="videos" href="videos.html">영상</a><a data-nav="characters" href="characters.html">캐릭터</a><a data-nav="making" href="making.html">제작 과정</a><a data-nav="about" href="about.html">소개</a></nav>
+  </div>
 </header>
-<main>
+<main id="main">
+<nav class="crumbs" id="crumbs" aria-label="현재 위치"></nav>
   <section class="watch" id="watch"></section>
-  <h2 id="more-title" hidden>다른 영상</h2>
-  <div class="grid" id="grid"></div>
-  <noscript><p class="empty">영상을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+  <div id="below"></div>
+  <noscript><p class="empty">내용을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
 </main>
-<footer class="site-footer">이 사이트의 모든 영상은 AI로 제작된 패러디이며, 실제 인물의 발언·행동이 아닙니다.</footer>
+<footer class="site-footer">
+  <div class="foot-in">
+    <div class="foot-cols" id="foot"></div>
+    <p class="foot-ai"><span class="ai-badge">AI 패러디</span>이 사이트의 모든 영상은 AI로 제작된 패러디이며, 실제 인물의 발언·행동이 아닙니다.</p>
+    <p class="copy">© 2026 Baby Boss Shorts</p>
+  </div>
+</footer>
 <script src="js/app.js"></script>
 </body>
 </html>

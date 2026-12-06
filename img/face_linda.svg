@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Manager Linda 얼굴 그림">
+<rect width="160" height="160" fill="#cfdcf7"/>
+<circle cx="118" cy="52" r="18" fill="#4a2f22" stroke="#23160f" stroke-width="5"/>
+<path d="M20 160c4-30 28-42 60-42s56 12 60 42z" fill="#23160f"/>
+<path d="M62 120l18 16 18-16" fill="none" stroke="#e5432d" stroke-width="7" stroke-linejoin="round"/>
+<circle cx="80" cy="80" r="44" fill="#e2b48f" stroke="#23160f" stroke-width="5"/>
+<path d="M36 78c-4-34 22-48 46-46 26 2 44 18 42 44-18-6-30-16-40-26-12 14-28 24-48 28z" fill="#4a2f22" stroke="#23160f" stroke-width="5" stroke-linejoin="round"/>
+<path d="M56 86h16M90 86h16" stroke="#23160f" stroke-width="5" stroke-linecap="round"/>
+<path d="M56 94q8 4 16 0M90 94q8 4 16 0" fill="none" stroke="#9a7257" stroke-width="3" stroke-linecap="round"/>
+<path d="M68 110h24" stroke="#23160f" stroke-width="5" stroke-linecap="round"/>
+</svg>

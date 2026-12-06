@@ -1,0 +1,67 @@
+{
+  "name": "Baby Boss Shorts",
+  "tagline": "세상에서 가장 작은 보스의 쇼츠",
+  "maker": "Baby Boss Shorts 제작팀",
+  "youtubeChannel": "",
+  "repoUrl": "https://github.com/babyboss-shorts/baby-boss-shorts",
+  "reportUrl": "https://github.com/babyboss-shorts/baby-boss-shorts/issues",
+  "announce": { "text": "", "link": "", "days": 7 },
+  "catchphrases": ["Tremendous.", "The best.", "Very sad.", "Believe me.", "Nobody flips like me.", "Very presidential.", "Nap time."],
+  "quote": {
+    "en": "Fake ketchup. Very unfair.",
+    "ko": "가짜 케첩이에요. 아주 불공평해요.",
+    "source": "EP.01 · 0:35",
+    "videoId": "ep01"
+  },
+  "subscribe": "다음 편도 Tremendous 합니다.",
+  "relation": {
+    "line": "자랑하는 아기 ↔ 한숨 쉬는 매니저",
+    "talk": [
+      { "who": "linda", "en": "You're fired.", "ko": "넌 해고야." },
+      { "who": "baby", "en": "You can't fire me. I quit!", "ko": "날 해고할 순 없어요. 내가 관둘게요!" }
+    ]
+  },
+  "steps3": [
+    { "title": "대본 쓰기", "desc": "아이디어 한 줄을 장면과 대사로 풀어 씁니다." },
+    { "title": "이미지와 영상", "desc": "AI로 캐릭터와 장면을 만들고 움직이게 합니다." },
+    { "title": "편집하기", "desc": "클립을 잇고 자막과 음악을 넣어 완성합니다." }
+  ],
+  "pipeline": [
+    { "title": "브리프", "tool": "직접 작성", "desc": "영상의 목표, 길이, 화면 비율, 분위기를 정합니다.", "output": "목표와 조건을 적은 한 장짜리 문서" },
+    { "title": "대본", "tool": "Claude", "desc": "3막 구성으로 장면을 나누고 대사를 씁니다.", "output": "10개 장면, 약 56초 분량의 대본" },
+    { "title": "캐릭터", "tool": "ChatGPT 이미지", "desc": "캐릭터의 생김새를 한 문장으로 고정하고 기준 이미지를 만듭니다.", "output": "캐릭터 시트와 기준 이미지 6장" },
+    { "title": "스토리보드", "tool": "Claude · ChatGPT 이미지", "desc": "장면을 샷으로 나누고 샷마다 시작 이미지를 만듭니다.", "output": "13개 샷의 목록과 시작 이미지" },
+    { "title": "영상", "tool": "Kling AI", "desc": "시작 이미지를 5~10초짜리 영상으로 움직이게 합니다.", "output": "샷마다 영상 클립 1개" },
+    { "title": "음성", "tool": "ElevenLabs", "desc": "새로 만든 목소리로 대사를 녹음합니다. 실존 인물의 목소리는 쓰지 않습니다.", "output": "대사 음성 13개" },
+    { "title": "립싱크", "tool": "Kling AI", "desc": "영상 속 입 모양을 음성에 맞춥니다.", "output": "말하는 장면 클립 12개" },
+    { "title": "편집", "tool": "CapCut", "desc": "클립을 순서대로 잇고 자막, 효과음, 음악을 넣습니다.", "output": "세로 9:16 완성 영상" },
+    { "title": "검증", "tool": "체크리스트", "desc": "화면, 소리, 자막, AI 패러디 표시를 하나씩 확인합니다.", "output": "확인을 마친 최종본" }
+  ],
+  "sample": {
+    "shot": "EP.01 · S09 케첩 짜기",
+    "script": "아기가 자기만 한 케첩 통을 두 팔로 끌어안고 꽉 짠다.",
+    "prompt": "...hugging a giant ketchup bottle almost as big as himself with both arms at the sauce station, determined expression, medium shot. cinematic, photorealistic, shot on 35mm, vertical 9:16 composition",
+    "startImage": "",
+    "finalImage": ""
+  },
+  "tools": [
+    { "name": "Claude", "role": "기획, 대본, 프롬프트 설계" },
+    { "name": "ChatGPT 이미지", "role": "캐릭터와 장면 이미지" },
+    { "name": "Kling AI", "role": "이미지를 영상으로, 립싱크" },
+    { "name": "ElevenLabs", "role": "대사 음성" },
+    { "name": "CapCut", "role": "편집, 자막, 음악" }
+  ],
+  "principles": [
+    "실존 인물의 목소리를 복제하지 않습니다.",
+    "실제 사건이나 발언을 흉내 내지 않습니다.",
+    "영상 안에 실존 인물의 이름과 실제 상표를 쓰지 않습니다.",
+    "모든 영상에 AI 패러디임을 표시합니다."
+  ],
+  "faq": [
+    { "q": "영상에 나오는 사람은 진짜인가요?", "a": "아닙니다. 인물, 장소, 대사 모두 AI로 만든 허구입니다. 실제 인물의 발언이나 행동이 아닙니다." },
+    { "q": "어떤 AI로 만드나요?", "a": "대본은 Claude, 이미지는 ChatGPT, 영상과 립싱크는 Kling AI, 음성은 ElevenLabs, 편집은 CapCut을 씁니다. 제작 과정 페이지에 단계별로 적어 두었습니다." },
+    { "q": "영상을 퍼가도 되나요?", "a": "YouTube의 공유 기능이나 이 사이트의 링크로 공유해 주세요. 영상을 내려받아 다시 올리는 것은 삼가 주세요." },
+    { "q": "새 영상은 언제 나오나요?", "a": "정해진 요일은 없습니다. 완성되는 대로 이 사이트와 YouTube에 함께 올립니다." },
+    { "q": "문제가 있는 내용을 봤어요.", "a": "소개 페이지의 AI 패러디 정책에 있는 알리기 링크로 알려 주세요. 확인 후 고치거나 내립니다." }
+  ]
+}

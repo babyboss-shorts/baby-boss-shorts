@@ -5,37 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>소개 · Baby Boss Shorts</title>
 <meta name="description" content="Baby Boss Shorts는 AI 도구로 만든 코믹 패러디 쇼츠를 올리는 사이트입니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baby Boss Shorts">
+<meta property="og:title" content="소개 · Baby Boss Shorts">
+<meta property="og:description" content="Baby Boss Shorts는 AI 도구로 만든 코믹 패러디 쇼츠를 올리는 사이트입니다.">
+<meta property="og:url" content="https://babyboss-shorts.github.io/baby-boss-shorts/about.html">
+<meta name="theme-color" content="#fff6e4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e5432d'/%3E%3Cpath d='M12 9v14l12-7z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="about">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div id="announce"></div>
 <header class="site-header">
-  <a class="logo" href="index.html">Baby Boss Shorts</a>
-  <nav class="site-nav" aria-label="주 메뉴"><a href="index.html">홈</a><a class="on" href="about.html">소개</a></nav>
+  <div class="bar">
+    <a class="logo" href="index.html">Baby Boss Shorts</a>
+    <nav class="site-nav" aria-label="주 메뉴"><a data-nav="home" href="index.html">홈</a><a data-nav="videos" href="videos.html">영상</a><a data-nav="characters" href="characters.html">캐릭터</a><a data-nav="making" href="making.html">제작 과정</a><a data-nav="about" href="about.html">소개</a></nav>
+  </div>
 </header>
-<main>
-  <article class="prose">
+<main id="main">
+<article class="prose">
     <span class="kicker">소개</span>
     <h1>세상에서 가장 <em>작은 보스</em>의 쇼츠</h1>
     <p>Baby Boss Shorts는 AI 도구로 만든 1분짜리 코믹 패러디 영상을 올리는 곳입니다. 자기가 세상에서 제일 잘한다고 믿는 아기가 여러 일터에서 벌이는 소동을 담습니다.</p>
 
-    <h2>모든 영상은 AI로 만든 패러디입니다</h2>
-    <div class="notice">
+    <h2 id="policy">모든 영상은 AI로 만든 패러디입니다</h2>
+    <div class="notice" style="max-width:none">
       <b><span class="ai-badge">AI 패러디</span>실제가 아닙니다</b>
-      이 사이트의 영상에 나오는 인물, 장소, 대사는 모두 AI로 만든 허구입니다. 실제 인물의 발언이나 행동이 아니며, 실제 사건을 다루지 않습니다.
+      이 사이트의 영상에 나오는 인물, 장소, 대사는 모두 AI로 만든 허구입니다. 실제 인물의 발언이나 행동이 아니며, 실제 사건을 다루지 않습니다. 실존 인물의 목소리는 복제하지 않습니다.
     </div>
+    <p>문제가 있는 내용을 발견하면 <a class="linkish" href="https://github.com/babyboss-shorts/baby-boss-shorts/issues" target="_blank" rel="noopener">여기에 알려 주세요</a>. 확인한 뒤 고치거나 내립니다.</p>
 
-    <h2>어떻게 만드나요</h2>
-    <ul>
-      <li><b>대본과 기획:</b> Claude와 함께 스토리, 대사, 장면 구성을 씁니다.</li>
-      <li><b>이미지:</b> 이미지 생성 AI로 캐릭터와 장면을 만듭니다.</li>
-      <li><b>영상과 음성:</b> 영상 생성 AI로 장면을 움직이게 하고, 음성 AI로 새 목소리를 만듭니다. 실존 인물의 목소리는 복제하지 않습니다.</li>
-      <li><b>편집:</b> 클립을 이어 붙이고 자막과 음악을 넣습니다.</li>
-    </ul>
+    <h2>자주 묻는 질문</h2>
+    <div id="faq"></div>
 
-    <p><a class="btn" href="index.html">영상 보러 가기</a></p>
+    <h2>만든 사람</h2>
+    <div class="box maker" id="maker"></div>
+
+    <p style="margin-top:40px"><a class="btn" href="videos.html">영상 보러 가기</a> <a class="btn ghost" href="making.html" style="margin-left:10px">제작 과정 보기</a></p>
   </article>
+  <noscript><p class="empty">내용을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
 </main>
-<footer class="site-footer">이 사이트의 모든 영상은 AI로 제작된 패러디이며, 실제 인물의 발언·행동이 아닙니다.</footer>
+<footer class="site-footer">
+  <div class="foot-in">
+    <div class="foot-cols" id="foot"></div>
+    <p class="foot-ai"><span class="ai-badge">AI 패러디</span>이 사이트의 모든 영상은 AI로 제작된 패러디이며, 실제 인물의 발언·행동이 아닙니다.</p>
+    <p class="copy">© 2026 Baby Boss Shorts</p>
+  </div>
+</footer>
+<script src="js/app.js"></script>
 </body>
 </html>
