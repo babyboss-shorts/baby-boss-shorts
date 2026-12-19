@@ -9,6 +9,12 @@
   var NAV = [['home', 'index.html', '홈'], ['videos', 'videos.html', '영상'], ['characters', 'characters.html', '캐릭터'], ['making', 'making.html', '제작 과정'], ['about', 'about.html', '소개']];
   var navKey = page === 'video' ? 'videos' : page;
 
+  // 404 페이지는 <base> 를 쓰므로 "#main" 링크가 홈으로 가 버린다. 건너뛰기 링크는 본문으로 초점만 옮긴다.
+  if (page === 'notfound') {
+    var skip = document.querySelector('.skip'), mainEl = document.getElementById('main');
+    if (skip && mainEl) skip.addEventListener('click', function (e) { e.preventDefault(); mainEl.setAttribute('tabindex', '-1'); mainEl.focus(); });
+  }
+
   // ---------- 도우미 ----------
   function h(tag, attrs) {
     var el = document.createElement(tag);
@@ -47,10 +53,12 @@
   function aiBadge() { return h('a', { class: 'ai-badge', href: 'about.html#policy', text: 'AI 패러디' }); }
   function aiNote() { return h('span', { class: 'ai' }, aiBadge(), '실제 인물의 발언·행동이 아닙니다'); }
 
-  var toastEl, toastTimer;
+  // 알림 자리(aria-live)는 처음부터 문서에 두어야 화면 읽기 프로그램이 바뀐 글을 읽어 준다.
+  var toastEl = h('div', { class: 'toast', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' }), toastTimer;
+  document.body.appendChild(toastEl);
   function toast(msg) {
-    if (!toastEl) { toastEl = h('div', { class: 'toast', role: 'status' }); document.body.appendChild(toastEl); }
-    toastEl.textContent = msg;
+    toastEl.textContent = '';
+    setTimeout(function () { toastEl.textContent = msg; }, 50);
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
@@ -120,7 +128,15 @@
     closeBtn.addEventListener('click', function () { setMenu(false); });
     back.addEventListener('click', function () { setMenu(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('open-menu')) setMenu(false);
+      if (!document.body.classList.contains('open-menu')) return;
+      if (e.key === 'Escape') { setMenu(false); return; }
+      // 서랍이 열려 있는 동안 Tab 이동을 서랍 안에 가둔다.
+      if (e.key === 'Tab') {
+        var f = drawer.querySelectorAll('a[href],button');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
     });
     bar.appendChild(menuBtn);
     document.body.appendChild(back);
@@ -144,7 +160,7 @@
     if (text && slot && store('bbs-announce') !== text) {
       var bandEl = h('div', { class: 'announce' },
         link ? h('a', { href: link, text: text }) : h('span', { text: text }),
-        h('button', { type: 'button', 'aria-label': '알림 닫기', text: '×', onclick: function () { store('bbs-announce', text); bandEl.remove(); } }));
+        h('button', { type: 'button', 'aria-label': '알림 닫기', text: '×', onclick: function () { store('bbs-announce', text); bandEl.remove(); bar.querySelector('.logo').focus(); } }));
       slot.appendChild(bandEl);
     }
 
@@ -444,9 +460,10 @@
     }
   }
   function lightbox(src) {
-    var box = h('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': '장면 이미지', tabindex: '-1' }, h('img', { src: src, alt: '장면 이미지' }));
-    function close() { box.remove(); document.removeEventListener('keydown', key); }
-    function key(e) { if (e.key === 'Escape') close(); }
+    var opener = document.activeElement;
+    var box = h('div', { class: 'lightbox', role: 'dialog', 'aria-modal': 'true', 'aria-label': '장면 이미지 (Esc 로 닫기)', tabindex: '-1' }, h('img', { src: src, alt: '장면 이미지' }));
+    function close() { box.remove(); document.removeEventListener('keydown', key); if (opener && opener.focus) opener.focus(); }
+    function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'Tab') e.preventDefault(); }
     box.addEventListener('click', close);
     document.addEventListener('keydown', key);
     document.body.appendChild(box);
@@ -495,13 +512,13 @@
     var buttons = [];
     function pick(i) {
       var s = steps[i];
-      buttons.forEach(function (b, k) { b.setAttribute('aria-expanded', String(k === i)); });
+      buttons.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === i)); });
       detail.textContent = '';
       add(detail, [h('span', { class: 'tool', text: s.tool }), h('h3', { text: (i + 1) + '. ' + s.title }), h('p', { text: s.desc }), h('p', { class: 'out', text: '결과물: ' + s.output })]);
     }
     add($('flow'), [
       h('ol', { class: 'flow' }, steps.map(function (s, i) {
-        var b = h('button', { type: 'button', 'aria-controls': 'flow-detail', 'aria-expanded': 'false', onclick: function () { pick(i); } }, h('i', { text: String(i + 1) }), h('span', { text: s.title }));
+        var b = h('button', { type: 'button', 'aria-controls': 'flow-detail', 'aria-pressed': 'false', onclick: function () { pick(i); } }, h('i', { text: String(i + 1) }), h('span', { text: s.title }));
         buttons.push(b);
         return h('li', {}, b);
       })),
